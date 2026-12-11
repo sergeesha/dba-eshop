@@ -1,0 +1,22 @@
+flowchart TB
+    PG(["postgres · LOGIN<br/>суперпользователь и владелец таблиц<br/>обходит RLS; членство в профилях не требуется"])
+    subgraph Profiles["Профили NOLOGIN"]
+        RO["eshop_readonly<br/>SELECT всех таблиц<br/>включая будущие таблицы postgres в public"]
+        APP["eshop_app<br/>SELECT customers и products<br/>SELECT, INSERT, UPDATE orders и order_items<br/>USAGE последовательностей"]
+        REP["eshop_report<br/>SELECT всех текущих и будущих<br/>таблиц postgres в public"]
+        MAN["eshop_manager<br/>SELECT, INSERT, UPDATE всех таблиц<br/>USAGE последовательностей; без DELETE"]
+    end
+    subgraph Users["Пользователи LOGIN"]
+        AI(["analyst_ivanova"])
+        AB(["app_backend"])
+        AP(["analyst_petrov"])
+        MS(["manager_smirnov<br/>необязательная локальная LOGIN-роль<br/>установочными SQL не создаётся"])
+    end
+    AI -->|"член роли"| RO
+    AB -->|"член роли"| APP
+    AP -->|"член роли"| REP
+    MS -->|"член роли"| MAN
+    RO -.->|"RLS customers"| REGION["регион app.current_region"]
+    APP -.->|"RLS SELECT orders"| STATUS["pending или processing"]
+    MAN -.->|"RLS customers и orders"| ALLROWS["все строки разрешённых операций"]
+

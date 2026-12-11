@@ -1,0 +1,20 @@
+# Запускать из каталога eshop-migrations. Прямое подключение, не PgBouncer.
+[environments.default]
+url = "jdbc:postgresql://localhost:5432/eshop?sslmode=verify-full&sslrootcert=C:/DBA_private/lab8/tls/postgresql.crt&ApplicationName=lab09_flyway"
+user = "postgres"
+schemas = ["public"]
+# Параметры только соединений Flyway, не глобальные настройки PostgreSQL.
+initSql = "SET lock_timeout = '5s'; SET statement_timeout = '60s';"
+# Локальный postgres использует ранее согласованное trust; пароль не задаётся.
+# В защищённой целевой среде пароль передаётся через FLYWAY_PASSWORD.
+
+[flyway]
+environment = "default"
+locations = ["filesystem:./migrations"]
+defaultSchema = "public"
+cleanDisabled = true
+baselineOnMigrate = false
+validateOnMigrate = true
+outOfOrder = false
+validateMigrationNaming = true
+encoding = "UTF-8"

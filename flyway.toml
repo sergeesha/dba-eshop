@@ -1,0 +1,22 @@
+# Запускать из корня dba-eshop. Прямое подключение, не PgBouncer.
+[environments.default]
+url = "jdbc:postgresql://localhost:5432/eshop?sslmode=verify-full&ApplicationName=eshop_final"
+# До запуска задайте FLYWAY_URL с sslrootcert для своего доверенного сертификата.
+# Порядок запуска и необходимые исходные объекты описаны в eshop_project_report.md.
+user = "postgres"
+schemas = ["public"]
+# Параметры только соединений Flyway, не глобальные настройки PostgreSQL.
+initSql = "SET lock_timeout = '5s'; SET statement_timeout = '60s';"
+# Локальный postgres использует ранее согласованное trust; пароль не задаётся.
+# В защищённой целевой среде пароль передаётся через FLYWAY_PASSWORD.
+
+[flyway]
+environment = "default"
+locations = ["filesystem:./migrations"]
+defaultSchema = "public"
+cleanDisabled = true
+baselineOnMigrate = false
+validateOnMigrate = true
+outOfOrder = false
+validateMigrationNaming = true
+encoding = "UTF-8"

@@ -1,0 +1,22 @@
+Flyway Community Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://localhost:5432/eshop?sslmode=verify-full&sslrootcert=C%3A%2FDBA_private%2Flab8%2Ftls%2Fpostgresql.crt&ApplicationName=eshop_final (PostgreSQL 17.11)
+
+You are not signed in to Flyway, to sign in please run auth
+Schema version: 008
+
++------------+---------+-----------------------------+----------+---------------------+------------+----------+
+| Category   | Version | Description                 | Type     | Installed On        | State      | Undoable |
++------------+---------+-----------------------------+----------+---------------------+------------+----------+
+|            | 1       | initial_eshop_schema        | BASELINE | 2026-12-07 15:19:42 | Baseline   | No       |
+| Versioned  | 002     | add products category       | SQL      | 2026-12-07 15:20:14 | Success    | No       |
+| Versioned  | 003     | create promo codes          | SQL      | 2026-12-07 15:21:31 | Success    | No       |
+| Repeatable |         | orders summary view         | SQL      | 2026-12-07 20:16:32 | Superseded |          |
+| Repeatable |         | orders summary view         | SQL      | 2026-12-07 20:16:40 | Superseded |          |
+| Versioned  | 004     | add customer loyalty points | SQL      | 2026-12-07 20:19:46 | Success    | No       |
+| Versioned  | 006     | fix manager id              | SQL      | 2026-12-07 23:01:15 | Success    | No       |
+| Versioned  | 007     | add confirmed at safe       | SQL      | 2026-12-07 23:02:07 | Success    | No       |
+| Versioned  | 008     | rename customer name        | SQL      | 2026-12-07 23:03:46 | Success    | No       |
+| Repeatable |         | orders summary view         | SQL      | 2026-12-07 23:03:47 | Success    |          |
++------------+---------+-----------------------------+----------+---------------------+------------+----------+

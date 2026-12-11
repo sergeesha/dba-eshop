@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph Clients["Клиенты — до 200 подключений"]
+        App["Приложение / pgbench<br/>app_backend"]
+        GUI["DBeaver<br/>eshop_PgBouncer"]
+    end
+    PGB["PgBouncer 1.26.1<br/>127.0.0.1:6432<br/>pool_mode = transaction"]
+    Pool["Пул eshop / app_backend<br/>10 основных серверных соединений<br/>+ до 5 резервных при ожидании > 5 с"]
+    PG["PostgreSQL 17.11<br/>127.0.0.1:5432<br/>база eshop, RLS включён"]
+    Direct["Основное подключение DBeaver<br/>postgres"]
+    Admin["psql — pgbouncer_admin<br/>виртуальная БД pgbouncer"]
+    App --> PGB
+    GUI --> PGB
+    PGB --> Pool --> PG
+    Direct --> PG
+    Admin -. "SHOW POOLS / CLIENTS / SERVERS / STATS" .-> PGB

@@ -1,0 +1,20 @@
+# Локальные учётные данные и закрытые материалы; обязательные учебные дампы сохраняются.
+.env
+.env.*
+*.local
+.pgpass
+pgpass.conf
+userlist.txt
+pgbouncer.ini
+*.key
+*.pfx
+*.p12
+*.dpapi
+*.secret
+*.log
+*.zip
+basebackup/
+wal_archive/
+PGDATA/
+.idea/
+.vscode/

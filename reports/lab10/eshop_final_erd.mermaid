@@ -1,0 +1,86 @@
+erDiagram
+    customers ||--o{ orders : "customer_id"
+    orders ||--o{ order_items : "order_id, DELETE CASCADE"
+    products ||--o{ order_items : "product_id"
+    categories |o--o{ products : "category_id, NULL допустим"
+    promo_codes |o--o{ orders : "promo_code_id, NULL допустим"
+
+    customers {
+        bigint id PK
+        text full_name "NOT NULL"
+        text email UK "NOT NULL"
+        text phone "NULL; текущие значения замаскированы"
+        text region "NOT NULL"
+        timestamptz created_at "NULL, DEFAULT now()"
+        bytea phone_encrypted "NULL допустим; заполнено 20000"
+        integer loyalty_points "NULL допустим, DEFAULT 0"
+    }
+    products {
+        bigint id PK
+        text name "NOT NULL"
+        text description "NULL"
+        numeric price "NUMERIC(10,2), NOT NULL, CHECK > 0"
+        integer stock_qty "NOT NULL, DEFAULT 0, CHECK >= 0"
+        timestamptz created_at "NULL, DEFAULT now()"
+        integer category_id FK "NULL допустим"
+    }
+    orders {
+        bigint id PK
+        bigint customer_id FK "NOT NULL"
+        text status "NOT NULL, DEFAULT pending, CHECK"
+        numeric total_amount "NUMERIC(12,2), NOT NULL, DEFAULT 0"
+        timestamptz created_at "NULL, DEFAULT now()"
+        integer promo_code_id FK "NULL допустим"
+        integer manager_id "NOT NULL; 0 = не назначен; НЕ FK"
+        timestamptz confirmed_at "NOT NULL, без DEFAULT"
+    }
+    order_items {
+        bigint id PK
+        bigint order_id FK "NOT NULL"
+        bigint product_id FK "NOT NULL"
+        integer quantity "NOT NULL, CHECK > 0"
+        numeric unit_price "NUMERIC(10,2), NOT NULL, CHECK > 0"
+    }
+    categories {
+        integer id PK
+        text name UK "NOT NULL"
+    }
+    promo_codes {
+        integer id PK
+        text code UK "NOT NULL"
+        numeric discount_pct "NUMERIC(5,2), NOT NULL, CHECK 1..99"
+        date valid_until "NULL"
+        boolean is_active "NOT NULL, DEFAULT true"
+    }
+    audit_log {
+        bigint id PK
+        text action "NULL"
+        timestamptz created_at "NULL, DEFAULT now()"
+    }
+    price_history {
+        bigint id PK
+        bigint product_id "NULL; внешнего ключа нет"
+        numeric old_price "NUMERIC(10,2), NULL"
+        timestamptz changed_at "NULL, DEFAULT now()"
+    }
+    %% Служебная таблица; не имеет внешних ключей к предметной модели.
+    flyway_schema_history {
+        integer installed_rank PK
+        varchar(50) version "NULL"
+        varchar(200) description "NOT NULL"
+        varchar(20) type "NOT NULL"
+        varchar(1000) script "NOT NULL"
+        integer checksum "NULL"
+        varchar(100) installed_by "NOT NULL"
+        timestamp installed_on "NOT NULL, DEFAULT now()"
+        integer execution_time "NOT NULL"
+        boolean success "NOT NULL"
+    }
+    %% Представление, не таблица; security_invoker=true, связей FK нет.
+    orders_summary {
+        text customer_name "из customers.full_name"
+        text region "из customers.region"
+        text status "из orders.status"
+        bigint order_count "COUNT"
+        numeric total_revenue "SUM orders.total_amount"
+    }

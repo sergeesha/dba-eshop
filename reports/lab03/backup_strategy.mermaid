@@ -1,0 +1,12 @@
+flowchart LR
+    CL[("Кластер PostgreSQL 17")]
+    DB[("eshop")]
+    LC["pg_dump -Fc<br/>ежедневно"]
+    PH["pg_basebackup<br/>еженедельно"]
+    GL["pg_dumpall --globals-only<br/>еженедельно"]
+    WA["WAL-архив<br/>непрерывно"]
+    ST["Защищённое локальное хранилище"]
+    CL --> DB --> LC --> ST
+    CL --> PH --> ST
+    CL --> GL --> ST
+    CL --> WA --> ST
